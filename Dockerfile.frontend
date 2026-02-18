@@ -1,0 +1,19 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy package.json first for caching
+COPY frontend/package.json ./
+
+# Install dependencies
+# Using --legacy-peer-deps to avoid potential conflicts
+RUN npm install --legacy-peer-deps
+
+# Copy the rest of the code
+COPY frontend/ .
+
+# Expose port
+EXPOSE 3000
+
+# Run in development mode, binding to all interfaces
+CMD ["npm", "run", "dev", "--", "-H", "0.0.0.0"]

@@ -46,16 +46,13 @@ TruthLens AI is a full-stack web application designed to detect misinformation, 
 3.  Install dependencies:
     ```bash
     pip install -r requirements.txt
-    ```
-4.  **Install Tesseract OCR**:
-    -   Windows: Download installer from [UB-Mannheim/tesseract](https://github.com/UB-Mannheim/tesseract/wiki).
-    -   Add Tesseract to your system PATH.
-5.  **Train the Model** (Required first time):
+    ```  
+4.  **Train the Model** (Required first time):
     ```bash
     python ml_pipeline/train.py
     # Optional: python ml_pipeline/train_advanced.py (Requires GPU recommended)
     ```
-6.  Start the server:
+5.  Start the server:
     ```bash
     python backend/main.py
     ```
